@@ -1,0 +1,36 @@
+--liquibase formatted sql
+--changeset team3:004-indexes dbms:postgresql
+CREATE INDEX ix_client_assignments_client_date ON stroypartner.client_assignments (client_id, valid_from);
+CREATE INDEX ix_client_assignments_manager_period ON stroypartner.client_assignments (manager_id, valid_from, valid_to);
+CREATE INDEX ix_client_transfers_client_date ON stroypartner.client_transfers (client_id, transfer_date);
+CREATE INDEX ix_client_transfers_old_manager_date ON stroypartner.client_transfers (old_manager_id, transfer_date);
+CREATE INDEX ix_client_transfers_new_manager_date ON stroypartner.client_transfers (new_manager_id, transfer_date);
+CREATE INDEX ix_contact_tasks_client_date ON stroypartner.contact_tasks (client_id, created_at);
+CREATE INDEX ix_contact_tasks_manager_due ON stroypartner.contact_tasks (manager_id, due_at);
+CREATE INDEX ix_contact_tasks_transfer_client ON stroypartner.contact_tasks (transfer_id, client_id);
+CREATE INDEX ix_deals_client_date ON stroypartner.deals (client_id, created_at);
+CREATE INDEX ix_deals_manager_date ON stroypartner.deals (manager_id, created_at);
+CREATE INDEX ix_deal_stage_history_deal_date ON stroypartner.deal_stage_history (deal_id, entered_at);
+CREATE INDEX ix_deal_stage_history_manager_date ON stroypartner.deal_stage_history (manager_id, entered_at);
+CREATE INDEX ix_sales_deal_client ON stroypartner.sales (deal_id, client_id);
+CREATE INDEX ix_sales_client_date ON stroypartner.sales (client_id, shipment_date);
+CREATE INDEX ix_sales_product ON stroypartner.sales (product_id);
+CREATE INDEX ix_sales_order ON stroypartner.sales (order_id);
+CREATE INDEX ix_sales_shipment ON stroypartner.sales (shipment_id);
+--rollback DROP INDEX stroypartner.ix_sales_shipment;
+--rollback DROP INDEX stroypartner.ix_sales_order;
+--rollback DROP INDEX stroypartner.ix_sales_product;
+--rollback DROP INDEX stroypartner.ix_sales_client_date;
+--rollback DROP INDEX stroypartner.ix_sales_deal_client;
+--rollback DROP INDEX stroypartner.ix_deal_stage_history_manager_date;
+--rollback DROP INDEX stroypartner.ix_deal_stage_history_deal_date;
+--rollback DROP INDEX stroypartner.ix_deals_manager_date;
+--rollback DROP INDEX stroypartner.ix_deals_client_date;
+--rollback DROP INDEX stroypartner.ix_contact_tasks_transfer_client;
+--rollback DROP INDEX stroypartner.ix_contact_tasks_manager_due;
+--rollback DROP INDEX stroypartner.ix_contact_tasks_client_date;
+--rollback DROP INDEX stroypartner.ix_client_transfers_new_manager_date;
+--rollback DROP INDEX stroypartner.ix_client_transfers_old_manager_date;
+--rollback DROP INDEX stroypartner.ix_client_transfers_client_date;
+--rollback DROP INDEX stroypartner.ix_client_assignments_manager_period;
+--rollback DROP INDEX stroypartner.ix_client_assignments_client_date;

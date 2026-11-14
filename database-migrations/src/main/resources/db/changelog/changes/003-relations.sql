@@ -1,0 +1,36 @@
+--liquibase formatted sql
+--changeset team3:003-relations dbms:postgresql
+ALTER TABLE stroypartner.client_assignments ADD CONSTRAINT fk_client_assignments_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_assignments ADD CONSTRAINT fk_client_assignments_manager_id FOREIGN KEY (manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_transfers ADD CONSTRAINT fk_client_transfers_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_transfers ADD CONSTRAINT fk_client_transfers_old_manager_id FOREIGN KEY (old_manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_transfers ADD CONSTRAINT fk_client_transfers_new_manager_id FOREIGN KEY (new_manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.contact_tasks ADD CONSTRAINT fk_contact_tasks_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.contact_tasks ADD CONSTRAINT fk_contact_tasks_manager_id FOREIGN KEY (manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.contact_tasks ADD CONSTRAINT fk_contact_tasks_transfer_id FOREIGN KEY (transfer_id, client_id) REFERENCES stroypartner.client_transfers (transfer_id, client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.deals ADD CONSTRAINT fk_deals_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.deals ADD CONSTRAINT fk_deals_manager_id FOREIGN KEY (manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.deal_stage_history ADD CONSTRAINT fk_deal_stage_history_deal_id FOREIGN KEY (deal_id) REFERENCES stroypartner.deals (deal_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.deal_stage_history ADD CONSTRAINT fk_deal_stage_history_manager_id FOREIGN KEY (manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.sales ADD CONSTRAINT fk_sales_deal_id FOREIGN KEY (deal_id, client_id) REFERENCES stroypartner.deals (deal_id, client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.sales ADD CONSTRAINT fk_sales_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.sales ADD CONSTRAINT fk_sales_product_id FOREIGN KEY (product_id) REFERENCES stroypartner.products (product_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_abc_history ADD CONSTRAINT fk_client_abc_history_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_crm_abc_history ADD CONSTRAINT fk_client_crm_abc_history_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
+--rollback ALTER TABLE stroypartner.client_crm_abc_history DROP CONSTRAINT fk_client_crm_abc_history_client_id;
+--rollback ALTER TABLE stroypartner.client_abc_history DROP CONSTRAINT fk_client_abc_history_client_id;
+--rollback ALTER TABLE stroypartner.sales DROP CONSTRAINT fk_sales_product_id;
+--rollback ALTER TABLE stroypartner.sales DROP CONSTRAINT fk_sales_client_id;
+--rollback ALTER TABLE stroypartner.sales DROP CONSTRAINT fk_sales_deal_id;
+--rollback ALTER TABLE stroypartner.deal_stage_history DROP CONSTRAINT fk_deal_stage_history_manager_id;
+--rollback ALTER TABLE stroypartner.deal_stage_history DROP CONSTRAINT fk_deal_stage_history_deal_id;
+--rollback ALTER TABLE stroypartner.deals DROP CONSTRAINT fk_deals_manager_id;
+--rollback ALTER TABLE stroypartner.deals DROP CONSTRAINT fk_deals_client_id;
+--rollback ALTER TABLE stroypartner.contact_tasks DROP CONSTRAINT fk_contact_tasks_transfer_id;
+--rollback ALTER TABLE stroypartner.contact_tasks DROP CONSTRAINT fk_contact_tasks_manager_id;
+--rollback ALTER TABLE stroypartner.contact_tasks DROP CONSTRAINT fk_contact_tasks_client_id;
+--rollback ALTER TABLE stroypartner.client_transfers DROP CONSTRAINT fk_client_transfers_new_manager_id;
+--rollback ALTER TABLE stroypartner.client_transfers DROP CONSTRAINT fk_client_transfers_old_manager_id;
+--rollback ALTER TABLE stroypartner.client_transfers DROP CONSTRAINT fk_client_transfers_client_id;
+--rollback ALTER TABLE stroypartner.client_assignments DROP CONSTRAINT fk_client_assignments_manager_id;
+--rollback ALTER TABLE stroypartner.client_assignments DROP CONSTRAINT fk_client_assignments_client_id;
