@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163e35">
+  <title>СтройПартнёр — передача клиентов</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">К содержимому</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">СП</span><span>СтройПартнёр<small>Коммерческая аналитика</small></span></a>
+    <div class="nav-label">РАБОЧАЯ ОБЛАСТЬ</div>
+    <nav id="nav" aria-label="Разделы дашборда"></nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span> PostgreSQL · локально<p>Учебный проект / Команда 3<br>Синтетические данные</p><a href="/guide.md" download="FAST_BI_MIGRATION.md">↗ Инструкция для Fast BI</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">Аналитика <span>/</span> <strong id="breadcrumb">Обзор</strong></div><div class="topbar-actions"><span class="source-tag" id="source-state">Подключение к БД…</span><button class="button small" id="refresh">↻ Обновить из БД</button></div></header>
+    <main id="content" tabindex="-1">
+      <div id="heading"></div>
+      <section id="filters" class="filters" aria-label="Фильтры"></section>
+      <nav id="page-tabs" class="page-tabs" aria-label="Страницы раздела"></nav>
+      <div id="page"><div class="loading"><span class="spinner"></span><h2>Читаем данные PostgreSQL</h2><p>Один согласованный срез таблиц. Первый запрос может занять несколько секунд.</p></div></div>
+      <footer id="footer"></footer>
+    </main>
+  </div>
+  <dialog id="detail"><button class="dialog-close" id="close-detail" aria-label="Закрыть">×</button><div id="detail-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

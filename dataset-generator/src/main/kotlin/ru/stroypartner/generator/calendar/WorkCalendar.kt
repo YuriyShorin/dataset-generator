@@ -1,14 +1,16 @@
-package ru.stroypartner.generator.service
+package ru.stroypartner.generator.calendar
 
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.OffsetDateTime
-import java.time.ZoneId
-
-fun LocalDate.atMorning(): OffsetDateTime = atTime(10, 0).atZone(ZoneId.of("Europe/Moscow")).toOffsetDateTime()
 
 /** Federal five-day calendar, resolutions 1314/2023, 1335/2024, 1466/2025. */
 object WorkCalendar {
+    fun onOrAfter(date: LocalDate): LocalDate {
+        var result = date
+        while (!isWorkday(result)) result = result.plusDays(1)
+        return result
+    }
+
     private val extraOff =
         listOf(
             "2024-04-29",

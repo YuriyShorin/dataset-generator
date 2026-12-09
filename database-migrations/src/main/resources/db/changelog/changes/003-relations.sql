@@ -1,5 +1,8 @@
 --liquibase formatted sql
 --changeset team3:003-relations dbms:postgresql
+ALTER TABLE stroypartner.implementation_work_packages ADD CONSTRAINT fk_implementation_packages_project FOREIGN KEY (project_id) REFERENCES stroypartner.implementation_projects (project_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.implementation_progress ADD CONSTRAINT fk_implementation_progress_package FOREIGN KEY (package_id) REFERENCES stroypartner.implementation_work_packages (package_id) ON DELETE NO ACTION;
+ALTER TABLE stroypartner.client_transfers ADD CONSTRAINT fk_client_transfers_implementation_project FOREIGN KEY (implementation_project_id) REFERENCES stroypartner.implementation_projects (project_id) ON DELETE NO ACTION;
 ALTER TABLE stroypartner.client_assignments ADD CONSTRAINT fk_client_assignments_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
 ALTER TABLE stroypartner.client_assignments ADD CONSTRAINT fk_client_assignments_manager_id FOREIGN KEY (manager_id) REFERENCES stroypartner.managers (manager_id) ON DELETE NO ACTION;
 ALTER TABLE stroypartner.client_transfers ADD CONSTRAINT fk_client_transfers_client_id FOREIGN KEY (client_id) REFERENCES stroypartner.clients (client_id) ON DELETE NO ACTION;
@@ -34,3 +37,6 @@ ALTER TABLE stroypartner.client_crm_abc_history ADD CONSTRAINT fk_client_crm_abc
 --rollback ALTER TABLE stroypartner.client_transfers DROP CONSTRAINT fk_client_transfers_client_id;
 --rollback ALTER TABLE stroypartner.client_assignments DROP CONSTRAINT fk_client_assignments_manager_id;
 --rollback ALTER TABLE stroypartner.client_assignments DROP CONSTRAINT fk_client_assignments_client_id;
+--rollback ALTER TABLE stroypartner.client_transfers DROP CONSTRAINT fk_client_transfers_implementation_project;
+--rollback ALTER TABLE stroypartner.implementation_progress DROP CONSTRAINT fk_implementation_progress_package;
+--rollback ALTER TABLE stroypartner.implementation_work_packages DROP CONSTRAINT fk_implementation_packages_project;

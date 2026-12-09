@@ -12,6 +12,7 @@ spring:
     properties:
       hibernate:
         default_schema: stroypartner
+        order_inserts: true
         jdbc.batch_size: 250
         jdbc:
           time_zone: Europe/Moscow

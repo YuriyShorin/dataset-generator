@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
+import jakarta.persistence.SequenceGenerator
 import jakarta.persistence.Table
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -43,7 +44,8 @@ class Sale(
     @Column(name = "cost", nullable = false, precision = 18, scale = 2)
     var cost: BigDecimal,
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @SequenceGenerator(name = "sales_ids", sequenceName = "stroypartner.sales_sale_line_id_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sales_ids")
     @Column(name = "sale_line_id")
     var id: Long? = null,
 )

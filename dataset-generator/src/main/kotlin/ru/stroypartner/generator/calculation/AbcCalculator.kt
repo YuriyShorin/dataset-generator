@@ -1,11 +1,9 @@
-package ru.stroypartner.generator.service
+package ru.stroypartner.generator.calculation
 
 import ru.stroypartner.generator.config.GeneratorProperties
 import ru.stroypartner.generator.model.AbcRow
-import ru.stroypartner.generator.model.CrmRow
 import ru.stroypartner.generator.model.SyntheticDataset
 import java.math.BigDecimal
-import java.time.LocalDate
 
 object AbcCalculator {
     fun populate(
@@ -47,26 +45,11 @@ object AbcCalculator {
                             cumulative < total * BigDecimal("0.95") -> "B"
                             else -> "C"
                         }
-                    data.abc += AbcRow(client, snapshotDate, money(amount), abc)
+                    data.abc += AbcRow(client, snapshotDate, Money.round(amount), abc)
                     cumulative += amount
                 }
             }
             date = date.plusMonths(1)
-        }
-        data.clients.forEach { client ->
-            val scheduled = sortedMapOf<LocalDate, String>()
-            scheduled[client.startDate] = "N"
-            data.abc.filter { it.client === client }.forEach { row ->
-                val stale = data.scenarios.firstOrNull { it.client === client && it.type == "stale_crm" && row.date in it.from..it.to }
-                val delay = if (stale == null) 1L else (12 * stale.strength).toLong().coerceAtLeast(2)
-                val recorded = row.date.plusMonths(delay)
-                if (recorded <= config.cutoff) scheduled[recorded] = row.abc
-            }
-            var previous: String? = null
-            scheduled.forEach { (recorded, abc) ->
-                if (abc != previous) data.crm += CrmRow(client, recorded.atMorning(), abc)
-                previous = abc
-            }
         }
     }
 }

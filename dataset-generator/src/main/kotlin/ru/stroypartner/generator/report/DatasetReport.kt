@@ -1,8 +1,10 @@
-package ru.stroypartner.generator.service
+package ru.stroypartner.generator.report
 
+import ru.stroypartner.generator.calendar.WorkCalendar
+import ru.stroypartner.generator.calendar.atMorning
 import ru.stroypartner.generator.config.GeneratorProperties
+import ru.stroypartner.generator.constants.TaskStatuses
 import ru.stroypartner.generator.entity.Client
-import ru.stroypartner.generator.model.Scenario
 import ru.stroypartner.generator.model.SyntheticDataset
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -77,7 +79,7 @@ object DatasetReport {
             result["${version}_without_conversation"] = (transfers.size - contacts.size).toString()
             val tasks =
                 data.tasks.filter {
-                    it.transfer?.processVersion == version && it.status != "cancelled" &&
+                    it.transfer?.processVersion == version && it.status != TaskStatuses.CANCELLED &&
                         it.dueAt.toLocalDate() <= config.cutoff
                 }
             result["${version}_overdue_share"] =
@@ -140,6 +142,11 @@ object DatasetReport {
             result["${version}_matched_profit_before_after"] = "$profitBefore / $profitAfter"
             result["${version}_matched_control_revenue_before_after"] = "$controlBefore / $controlAfter"
         }
+        listOf("AS_IS", "IMPLEMENTATION", "TO_BE").forEach { phase ->
+            val cohort = data.transfers.filter { it.implementationPhase == phase }
+            result["${phase}_phase_transfers"] = cohort.size.toString()
+            result["${phase}_phase_new_process_transfers"] = cohort.count { it.processVersion == "TO_BE" }.toString()
+        }
         result["crm_mismatches_at_cutoff"] =
             data.clients
                 .count { c ->
@@ -148,26 +155,5 @@ object DatasetReport {
         result["revenue"] = data.sales.fold(BigDecimal.ZERO) { sum, sale -> sum + sale.revenue }.toString()
         result["gross_profit"] = data.sales.fold(BigDecimal.ZERO) { sum, sale -> sum + sale.revenue - sale.cost }.toString()
         return result
-    }
-
-    fun scenarioResult(
-        data: SyntheticDataset,
-        scenario: Scenario,
-    ): String {
-        val before =
-            data.sales.filter {
-                it.client === scenario.client && it.shipmentDate >= scenario.from.minusYears(1) &&
-                    it.shipmentDate < scenario.to.plusDays(1).minusYears(1)
-            }
-        val after = data.sales.filter { it.client === scenario.client && it.shipmentDate in scenario.from..scenario.to }
-        val beforeRevenue = before.fold(BigDecimal.ZERO) { sum, s -> sum + s.revenue }
-        val afterRevenue = after.fold(BigDecimal.ZERO) { sum, s -> sum + s.revenue }
-        val beforeProfit = before.fold(BigDecimal.ZERO) { sum, s -> sum + s.revenue - s.cost }
-        val afterProfit = after.fold(BigDecimal.ZERO) { sum, s -> sum + s.revenue - s.cost }
-        return "revenue_before=$beforeRevenue; revenue_after=$afterRevenue; profit_before=$beforeProfit; profit_after=$afterProfit; " +
-            "margin_effect=${afterRevenue > beforeRevenue && afterProfit < beforeProfit}; " +
-            "conversations=${data.tasks.count {
-                it.client === scenario.client && it.contactAt?.toLocalDate()?.let { date -> date in scenario.from..scenario.to } == true
-            }}"
     }
 }

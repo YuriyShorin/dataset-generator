@@ -1,5 +1,7 @@
 --liquibase formatted sql
 --changeset team3:004-indexes dbms:postgresql
+CREATE INDEX ix_implementation_progress_date ON stroypartner.implementation_progress (report_date);
+CREATE INDEX ix_client_transfers_implementation_phase_date ON stroypartner.client_transfers (implementation_project_id, implementation_phase, transfer_date);
 CREATE INDEX ix_client_assignments_client_date ON stroypartner.client_assignments (client_id, valid_from);
 CREATE INDEX ix_client_assignments_manager_period ON stroypartner.client_assignments (manager_id, valid_from, valid_to);
 CREATE INDEX ix_client_transfers_client_date ON stroypartner.client_transfers (client_id, transfer_date);
@@ -33,4 +35,6 @@ CREATE INDEX ix_sales_shipment ON stroypartner.sales (shipment_id);
 --rollback DROP INDEX stroypartner.ix_client_transfers_old_manager_date;
 --rollback DROP INDEX stroypartner.ix_client_transfers_client_date;
 --rollback DROP INDEX stroypartner.ix_client_assignments_manager_period;
+--rollback DROP INDEX stroypartner.ix_client_transfers_implementation_phase_date;
+--rollback DROP INDEX stroypartner.ix_implementation_progress_date;
 --rollback DROP INDEX stroypartner.ix_client_assignments_client_date;

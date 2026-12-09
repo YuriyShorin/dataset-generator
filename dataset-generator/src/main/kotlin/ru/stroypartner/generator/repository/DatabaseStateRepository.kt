@@ -26,6 +26,9 @@ class DatabaseStateRepository(
                 "client_crm_abc_history",
                 "generator_runs",
                 "generator_anomalies",
+                "implementation_projects",
+                "implementation_work_packages",
+                "implementation_progress",
             )
         entityManager.createNativeQuery("TRUNCATE TABLE ${tables.joinToString { "stroypartner.$it" }} RESTART IDENTITY").executeUpdate()
         entityManager.clear()

@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
+import jakarta.persistence.SequenceGenerator
 import jakarta.persistence.Table
 import org.hibernate.annotations.TimeZoneStorage
 import org.hibernate.annotations.TimeZoneStorageType
@@ -29,7 +30,12 @@ class ClientAssignment(
     @Column(name = "valid_to", nullable = true)
     var validTo: OffsetDateTime?,
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @SequenceGenerator(
+        name = "client_assignments_ids",
+        sequenceName = "stroypartner.client_assignments_assignment_id_seq",
+        allocationSize = 1,
+    )
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "client_assignments_ids")
     @Column(name = "assignment_id")
     var id: Long? = null,
 )
